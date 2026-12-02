@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mastering JavaScript Functions | Dev Blog</title>
+  <style>.output-box {
+      background-color: var(--success-bg);
+      border-left: 4px solid var(--success-border);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1rem 0;
+    }
+    .mistake-box {
+      background-color: var(--warning-bg);
+      border-left: 4px solid var(--warning-border);
+      padding: 1rem 1.2rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1.25rem 0;
+    }
+    </style>
+  <main>
+    <article>
+      <div class="post-meta">
+        <span>JavaScript</span>
+        <span >Blog Post 02</span>
+      </div>
+
+      <h1>Mastering JavaScript Functions</h1>
+
+      <section>
+        <p>
+          When you first start writing JavaScript, it is easy to write code that runs straight from top to bottom. 
+          That works fine for small scripts, until you need to perform the exact same calculation or task five different times across your project. 
+        </p>
+        <p>
+          <strong>Functions</strong> solve this problem. A function is a reusable, 
+          self-contained block of code designed to perform a specific task whenever it is called. 
+          Programmers rely on functions to keep code organized, avoid repetition, 
+          and break complex problems into smaller pieces.
+        </p>
+        <p>
+          I chose to write about functions because they are the backbone of interactive websites, especially when you are calculating a score, 
+          validating a form, or updating content on a screen.
+        </p>
+      </section>
+
+      <!-- EXAMPLE 1 -->
+      <section>
+        <h2>Example 1: Parameters</h2>
+        <p>
+          Let's start with a function that greets a user and displays their current study streak. Instead of writing a custom message every time,
+           we can pass data into the function using <strong>parameters</strong>.
+        </p>
+
+        <p>function formatStudyGreeting(studentName, streakDays) {
+  let message = "Welcome back, " + studentName + "! You are on a " + streakDays + "-day study streak.";
+  return message;
+}
+
+let greeting = formatStudyGreeting("Jordan", 5);
+console.log(greeting);</P>
+
+        <h3>How It Works</h3>
+        <ul>
+          <li>function formatStudyGreeting(studentName, streakDays): Declares a function named formatStudyGreeting
+             that accepts two inputs (the inputs given in the parameters): studentName and streakDays.</li>
+          <li>let message = ...: Combines the text strings and parameter values into one complete sentence.</li>
+          <li>return message;: Sends the finished string back out of the function so it can be stored in a variable or used elsewhere.</li>
+          <li>formatStudyGreeting("Jordan", 5): Calls (invokes) the function and passes "Jordan" and 5 as arguments.</li>
+        </ul>
+
+        <div class="output-box">
+          <strong>Console Output</strong>
+          Welcome back, Jordan! You are on a 5-day study streak.
+        </div>
+        <p>
+          <strong>Why It Produces This Output:</strong> When formatStudyGreeting("Jordan", 5)
+           runs, JavaScript assigns "Jordan" to studentName and 5
+            to streakDays. The return statement hands the constructed string back to the 
+            greeting variable, which console.log() then prints to the console.
+        </p>
+
+        <div class="mistake-box">
+          <h4>Common Mistake: Forgetting the return Keyword</h4>
+          <p>function formatStudyGreeting(studentName, streakDays) {
+  let message = "Welcome back, " + studentName + "! You are on a " + streakDays + "-day study streak.";
+  // Missing return statement!
+}
+console.log(formatStudyGreeting("Jordan", 5)); // Output: undefined</P>
+          <p>
+            <strong>How to Fix It:</strong> Without return, a JavaScript function automatically evaluates to undefined even if it calculated a value inside.
+             Always include return when you need the function to pass a result back to the caller.
+          </p>
+        </div>
+      </section>
+
+      <!-- EXAMPLE 2 -->
+      <section>
+        <h2>Example 2: Functions with Conditional Logic</h2>
+        <p>
+          Functions become even more useful when they make decisions. 
+          Here is a function that calculates a final quiz percentage and determines whether the student passed.
+        </p>
+
+        <p>function evaluateQuizScore(correctAnswers, totalQuestions) {
+  let percentage = Math.round((correctAnswers / totalQuestions) * 100);
+
+  if (percentage >= 70) {
+    return "Score: " + percentage + "% — Passed!";
+  } else {
+    return "Score: " + percentage + "% — Keep practicing and try again.";
+  }
+}
+
+console.log(evaluateQuizScore(17, 20));
+console.log(evaluateQuizScore(12, 20));</P>
+
+        <h3>How It Works</h3>
+        <ul>
+          <li>(correctAnswers / totalQuestions) * 100: Divides the number of correct answers by total questions and multiplies by 100 to get a percentage.</li>
+          <li>Math.round(...): Rounds the result to the nearest whole number so we don't end up with long decimals.</li>
+          <li>if (percentage >= 70): Checks whether the calculated score is greater than or equal to 70.</li>
+          <li>return ...: makes sure the function passes the appropriate feedback message back to the user.</li>
+        </ul>
+
+        <div class="output-box">
+          <strong>Console Output</strong>
+          Score: 85% — Passed!<br>Score: 60% — Keep practicing and try again.
+        </div>
+        <p>
+          <strong>Why It Produces This Output:</strong> In the first call, 17 / 20 evaluates to 0.85 (85%), 
+          which is >= 70, triggering the if branch. In the second call, 12 / 20 evaluates to 0.60 (60%), 
+          which is less than 70, so JavaScript runs the else branch instead.
+        </p>
+
+        <div class="mistake-box">
+          <h4>Common mistake: Using the Wrong Parameter Order</h4>
+          <p>console.log(evaluateQuizScore(20, 17)); 
+// Output: Score: 118% — Passed!</P>
+          <p>
+            <strong>How to Fix It:</strong> JavaScript matches arguments by their <strong>position</strong>, not their variable names. 
+            Passing 20 first sets correctAnswers = 20 and totalQuestions = 17. Double-check the parameter order in the function.
+          </p>
+        </div>
+      </section>
+
+      <!-- EXAMPLE 3 -->
+      <section>
+        <h2>Example 3: Arrow Functions/Default Parameters</h2>
+        <p>
+          We can use <strong>arrow functions</strong> for shorter, cleaner syntax,
+           along with <strong>default parameters</strong> that act as fallback values if an argument is left out.
+        </p>
+
+        <p>const calculateTotalPrice = (price, taxRate = 0.08) => {
+  const total = price + (price * taxRate);
+  return "$" + total.toFixed(2);
+};
+
+console.log(calculateTotalPrice(25));
+console.log(calculateTotalPrice(25, 0.10));</P>
+
+        <h3>How It Works</h3>
+        <ul>
+          <li>const calculateTotalPrice = (price, taxRate = 0.08) => { ... }: Defines an arrow function stored in a constant variable.
+             taxRate = 0.08 sets an 8% default tax rate if no second argument is provided.</li>
+          <li>price + (price * taxRate): Calculates the base price plus tax.</li>
+          <li>total.toFixed(2): Formats the number to always show two decimal places (like currency) and returns it as a string.</li>
+        </ul>
+
+        <div class="output-box">
+          <strong>Console Output</strong>
+          $27.00<br>$27.50
+        </div>
+        <p>
+          <strong>Why It Produces This Output:</strong> The first call only provides 25, so taxRate falls back to its default of 0.08 (25 + 2.00 = 27.00). 
+          The second call explicitly passes 0.10, overriding the default value (25 + 2.50 = 27.50).
+        </p>
+
+        <div class="mistake-box">
+          <h4>Common Mistake: Calling a Function Without Parentheses ()</h4>
+          <p>console.log(calculateTotalPrice); 
+// Output: [Function: calculateTotalPrice]</P>
+          <p>
+            <strong>How to Fix It:</strong> Referencing a function's name without parentheses refers to the function definition itself rather than running it. 
+            Always include ()—such as calculateTotalPrice(25)—to execute the code inside.
+          </p>
+        </div>
+      </section>
+
+      <!-- CONCLUSION -->
+      <section>
+        <h2>Key Takeaways </h2>
+        <p>
+          Functions transform code from a single long list of instructions into reusable tools. By using <strong>parameters</strong>
+           to accept inputs, <strong>return statements</strong> to output results, and <strong>default values</strong> 
+           to handle missing data safely, you can write cleaner code that is far easier to test and maintain.
+        </p>
+        <p>
+          As I continue building more interactive web projects—connecting JavaScript logic to HTML elements, 
+           instead of rewriting logic every time a user interacts with a page, I can write a well-structured function.
+        </p>
+      </section>
+    </article>
+  </main>
+
+  
+</body>
+</html>/
