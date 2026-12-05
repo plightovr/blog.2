@@ -9,7 +9,7 @@ When you first start writing JavaScript, it is easy to write code that runs stra
 I chose to write about functions because they are the backbone of interactive websites, especially when you are calculating a score, validating a form, or updating content on a screen.
 
 ## Example One
-![Example One](One.png)
+![Example One](images/One.png)
 
 ### How It Works
 
@@ -18,7 +18,7 @@ I chose to write about functions because they are the backbone of interactive we
 * `return message;`: Sends the finished string back out of the function so it can be stored in a variable or used elsewhere.
 * `formatStudyGreeting("Jordan", 5)`: Calls  the function and passes `"Jordan"` and `5` as arguments.
 
-![Example One](/Two.png)
+![Example One](images/Two.png)
 
 **Why It Produces This Output:** When `formatStudyGreeting("Jordan", 5)` runs, JavaScript assigns `"Jordan"` to `studentName` and `5` to `streakDays`. The `return` statement hands the constructed string back to the `greeting` variable, which `console.log()` then prints to the console.
 
@@ -30,7 +30,7 @@ forgetting to put the return key will result in the entire function being classi
 
 Functions become even more useful when they make decisions. Here is a function that calculates a final quiz percentage and determines whether the student passed.
 
-![Example Two](/Three.png)
+![Example Two](images/Three.png)
 
 ### How It Works
 
@@ -45,13 +45,13 @@ Functions become even more useful when they make decisions. Here is a function t
 #### Common mistake: Using the Wrong Parameter Order
 Using parameters in the wrong order wont give you an error, but it bring back false data.
 
-![Example Two](/Four.png)
+![Example Two](images/Four.png)
 
 ## Example 3: Arrow Functions/Default Parameters
 
 We can use **arrow functions** for shorter, cleaner syntax, along with **default parameters** that act as fallback values if something is left out.
 
-![Example Three](/Five.png)
+![Example Three](images/Five.png)
 
 ### How It Works
 
@@ -67,4 +67,4 @@ We can use **arrow functions** for shorter, cleaner syntax, along with **default
 
 A common mistake made is forgetting to put values inside the function you are calling for. Without a value the output would just be the function.
 
-![Example Three](/Six.png)
+![Example Three](images/Six.png)
