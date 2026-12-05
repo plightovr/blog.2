@@ -1,0 +1,70 @@
+# JavaScript | Blog Post 02
+
+## Mastering JavaScript Functions
+
+When you first start writing JavaScript, it is easy to write code that runs straight from top to bottom. That works fine for small scripts, until you need to perform the exact same calculation or task five different times across your project.
+
+**Functions** solve this problem. A function is a reusable, self-contained block of code designed to perform a specific task whenever it is called. Programmers rely on functions to keep code organized, avoid repetition, and break complex problems into smaller pieces.
+
+I chose to write about functions because they are the backbone of interactive websites, especially when you are calculating a score, validating a form, or updating content on a screen.
+
+## Example One
+![Example One](One.png)
+
+### How It Works
+
+* `function formatStudyGreeting(studentName, streakDays)`: Sets a function named `formatStudyGreeting` that accepts two inputs (the inputs given in the parameters): `studentName` and `streakDays`.
+* `let message = ...`: Combines the text strings and parameter values into one complete sentence.
+* `return message;`: Sends the finished string back out of the function so it can be stored in a variable or used elsewhere.
+* `formatStudyGreeting("Jordan", 5)`: Calls  the function and passes `"Jordan"` and `5` as arguments.
+
+![Example One](/Two.png)
+
+**Why It Produces This Output:** When `formatStudyGreeting("Jordan", 5)` runs, JavaScript assigns `"Jordan"` to `studentName` and `5` to `streakDays`. The `return` statement hands the constructed string back to the `greeting` variable, which `console.log()` then prints to the console.
+
+#### Common Mistake: Forgetting the `return` Keyword
+forgetting to put the return key will result in the entire function being classified as undefined.
+
+## Example Two
+## Example 2: Functions with Conditional Logic
+
+Functions become even more useful when they make decisions. Here is a function that calculates a final quiz percentage and determines whether the student passed.
+
+![Example Two](/Three.png)
+
+### How It Works
+
+* `(correctAnswers / totalQuestions) * 100`: Divides the number of correct answers by total questions and multiplies by 100 to get a percentage.
+* `Math.round(...)`: Rounds the result to the nearest whole number so we don't end up with long decimals.
+* `if (percentage >= 70)`: Checks whether the calculated score is greater than or equal to 70.
+* `return ...`: makes sure the function passes the appropriate feedback message back to the user.
+
+
+
+**Why It Produces This Output:** In the first call, `17 / 20` makes to `0.85` (85%), which is `>= 70`, triggering the `if` branch. In the second call, `12 / 20` makesto `0.60` (60%), which is less than 70, so JavaScript runs the `else` branch instead.
+#### Common mistake: Using the Wrong Parameter Order
+Using parameters in the wrong order wont give you an error, but it bring back false data.
+
+![Example Two](/Four.png)
+
+## Example 3: Arrow Functions/Default Parameters
+
+We can use **arrow functions** for shorter, cleaner syntax, along with **default parameters** that act as fallback values if something is left out.
+
+![Example Three](/Five.png)
+
+### How It Works
+
+* `const calculateTotalPrice = (price, taxRate = 0.08) => { ... }`: Defines an arrow function stored in a constant variable. `taxRate = 0.08` sets an 8% default tax rate if no second argument is provided.
+* `price + (price * taxRate)`: Calculates the base price plus tax.
+* `total.toFixed(2)`: Formats the number to always show two decimal places (like currency) and returns it as a string.
+
+> **Console Output**  
+> `$27.00`  
+> `$27.50`
+
+**Why It Produces This Output:** The first call only provides `25`, so `taxRate` falls back to its default of `0.08` (`25 + 2.00 = 27.00`). The second call explicitly passes `0.10`, overriding the default value (`25 + 2.50 = 27.50`).
+
+A common mistake made is forgetting to put values inside the function you are calling for. Without a value the output would just be the function.
+
+![Example Three](/Six.png)
